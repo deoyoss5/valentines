@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine 💔➡️❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Comic Sans MS', 'Arial', sans-serif;
+      text-align: center;
+      color: white;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.25);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    img {
+      width: 200px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: #4CAF50;
+      color: white;
+      left: 20%;
+    }
+
+    #noBtn {
+      background: #f44336;
+      color: white;
+      right: 20%;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>💔 A Very Serious Question 💔</h1>
+    <p>After extensive emotional analysis and deep thought...</p>
+
+    <img src="https://i.imgur.com/JZqzJ0R.gif" alt="cute dramatic heart">
+
+    <p><strong>Will you be my Valentine?</strong></p>
+
+    <div class="buttons">
+      <button id="yesBtn">YES 💖</button>
+      <button id="noBtn">NO 😐</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    let messages = [
+      "Where you going?? 😳",
+      "STOP!!",
+      "PWEASE LINAUR 😭",
+      "PWETTY PWEASE 💔",
+      "LINAAAURRR 😩",
+      "I'M DYINGGGGG..."
+    ];
+
+    let index = 0;
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 250 - 125;
+      const y = Math.random() * 100 - 50;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      noBtn.textContent = messages[index % messages.length];
+      index++;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <div class="card">
+          <h1>🎉LINA SAID YES🎉</h1>
+          <img src="https://i.imgur.com/VFFojib.gif" style="width:100%; max-width:260px; border-radius:15px;">
+          <p>YIPEEEEE!!!!</p>
+          <p>💘💘💘</p>
+        </div>
+      `;
+    });
+  </script>
+
+</body>
+</html>
